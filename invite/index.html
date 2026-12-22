@@ -45,8 +45,9 @@ ol{padding-left:1.2rem;margin:.5rem 0}li{margin:.35rem 0}.soft{color:var(--soft)
   <div class="soft">초대 코드</div>
   <div class="code" id="code" aria-live="polite"></div>
   <a class="btn primary" id="open" href="#">앱에서 열기</a>
-  <button class="btn secondary" id="copy" type="button">코드 복사하기</button>
-  <p class="soft" id="copied" hidden>복사했어요. 앱의 "받은 코드 넣기"에 붙여 넣어 주세요.</p>
+  <a class="btn secondary" id="store" href="#" hidden>앱 설치하기</a>
+  <button class="btn secondary" id="copy" type="button">초대 복사하기</button>
+  <p class="soft" id="copied" hidden>초대를 복사해 뒀어요. 앱을 설치하고 열면 연결 화면에서 "복사한 초대 붙여넣기"를 눌러 주세요.</p>
 </div>
 
 <div class="card" id="noCode" hidden>
@@ -55,9 +56,9 @@ ol{padding-left:1.2rem;margin:.5rem 0}li{margin:.35rem 0}.soft{color:var(--soft)
 
 <h2 style="font-size:1.05rem;margin:1.5rem 0 .25rem">이렇게 하세요</h2>
 <ol>
-  <li>Orbit 앱을 설치하고 로그인해요. <span class="soft">(스토어 출시 준비 중이에요. 테스트 참여 중이면 받은 설치 링크를 써 주세요.)</span></li>
-  <li>이 화면의 <strong>앱에서 열기</strong>를 누르면 코드가 자동으로 들어가요.</li>
-  <li><strong>연결하기</strong>를 누르면 두 사람의 기록이 한 곳에 모여요.</li>
+  <li>앱이 있으면 <strong>앱에서 열기</strong>를 눌러요. 링크를 누르는 것만으로 앱이 열리기도 해요.</li>
+  <li>앱이 없으면 설치하고 열어요. <span class="soft">(스토어 출시 준비 중이에요. 테스트 참여 중이면 받은 설치 링크를 써 주세요.)</span> 이 초대는 복사해 두었어요.</li>
+  <li>로그인한 뒤 <strong>연결하기</strong> 한 번이면 두 사람의 기록이 한 곳에 모여요.</li>
 </ol>
 <p class="soft">초대 코드는 만든 시각부터 정해진 시간 동안만 쓸 수 있어요. 모르는 사람이 보낸 초대라면 연결하지 마세요.</p>
 <p class="soft"><a href="../privacy/">개인정보 처리방침</a> · Onmoru Labs</p>
@@ -73,11 +74,21 @@ ol{padding-left:1.2rem;margin:.5rem 0}li{margin:.35rem 0}.soft{color:var(--soft)
   document.getElementById('code').textContent = shown;
   document.getElementById('open').href = 'orbit://connect?code=' + raw;
   document.getElementById('withCode').hidden = false;
-  document.getElementById('copy').addEventListener('click', function () {
+  // 스토어 주소가 정해지면 여기에 넣는다 (아직 출시 전이라 비어 있다). 비어 있으면 버튼을 숨긴다
+  var STORE = { ios: '', android: '' };
+  var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var storeUrl = isIos ? STORE.ios : STORE.android;
+  if (storeUrl) { var st = document.getElementById('store'); st.href = storeUrl; st.hidden = false; }
+  // 앱이 없는 사람이 설치한 뒤 이어 받도록, 이 링크를 복사해 둔다. 앱은 연결 화면에서 버튼을 눌렀을 때만 읽는다.
+  var link = 'https://onmoru-labs.github.io/orbit/invite/?code=' + raw;
+  var copyLink = function () {
     var done = function () { document.getElementById('copied').hidden = false; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shown).then(done, done);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, done);
     else done();
-  });
+  };
+  document.getElementById('copy').addEventListener('click', copyLink);
+  document.getElementById('open').addEventListener('click', copyLink);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(function () {});
 })();
 </script>
 </body>
