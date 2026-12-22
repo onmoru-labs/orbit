@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit에서 초대가 왔어요</title>
+<meta name="description" content="둘이 같이 쓰는 기록 앱 Orbit. 초대 코드를 넣으면 두 사람의 하루가 한 곳에 모여요.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://onmoru-labs.github.io/orbit/invite/">
+<!-- 메신저 미리보기(카카오톡·라인·iMessage 등)가 읽는 정보. 코드는 주소에 있어도 카드에는 나오지 않는다 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:title" content="Orbit에서 초대가 왔어요">
+<meta property="og:description" content="둘이 같이 쓰는 기록 앱. 초대 코드를 넣으면 두 사람의 하루가 한 곳에 모여요.">
+<meta property="og:url" content="https://onmoru-labs.github.io/orbit/invite/">
+<meta property="og:image" content="https://onmoru-labs.github.io/orbit/invite/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orbit: 둘이 같이 쓰는 기록">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbit에서 초대가 왔어요">
+<meta name="twitter:description" content="둘이 같이 쓰는 기록 앱. 초대 코드를 넣으면 두 사람의 하루가 한 곳에 모여요.">
+<meta name="twitter:image" content="https://onmoru-labs.github.io/orbit/invite/og-image.png">
+<style>
+:root{--paper:#FFFDFB;--ink:#2A2623;--soft:#6B7280;--rule:#EDE6DF;--accent:#D23C44;--card:#F8F4F0}
+@media (prefers-color-scheme: dark){:root{--paper:#1c1917;--ink:#f3ece4;--soft:#b4aaa0;--rule:#3a342f;--accent:#ff8e8e;--card:#26211e}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:30rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-family:"Nanum Myeongjo","Noto Serif KR",serif;font-size:1.7rem;line-height:1.35;margin:0 0 .5rem}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:1.25rem;margin:1.25rem 0}
+.code{font:600 2rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-align:center;margin:.25rem 0 .75rem;word-break:break-all}
+.btn{display:block;width:100%;text-align:center;padding:.85rem 1rem;border-radius:14px;border:0;font:600 1rem/1 inherit;text-decoration:none;cursor:pointer}
+.primary{background:var(--accent);color:#fff}.secondary{background:transparent;color:var(--ink);border:1px solid var(--rule);margin-top:.6rem}
+ol{padding-left:1.2rem;margin:.5rem 0}li{margin:.35rem 0}.soft{color:var(--soft);font-size:.9rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Orbit에서 초대가 왔어요</h1>
+<p class="soft">둘이 같이 쓰는 기록 앱이에요. 사진의 시간과 장소로 그날의 길을 기록으로 남겨요.</p>
+
+<div class="card" id="withCode" hidden>
+  <div class="soft">초대 코드</div>
+  <div class="code" id="code" aria-live="polite"></div>
+  <a class="btn primary" id="open" href="#">앱에서 열기</a>
+  <button class="btn secondary" id="copy" type="button">코드 복사하기</button>
+  <p class="soft" id="copied" hidden>복사했어요. 앱의 "받은 코드 넣기"에 붙여 넣어 주세요.</p>
+</div>
+
+<div class="card" id="noCode" hidden>
+  <p>초대 코드가 링크에 없어요. 보낸 사람이 알려 준 코드를 앱의 <strong>받은 코드 넣기</strong>에 직접 넣어 주세요.</p>
+</div>
+
+<h2 style="font-size:1.05rem;margin:1.5rem 0 .25rem">이렇게 하세요</h2>
+<ol>
+  <li>Orbit 앱을 설치하고 로그인해요. <span class="soft">(스토어 출시 준비 중이에요. 테스트 참여 중이면 받은 설치 링크를 써 주세요.)</span></li>
+  <li>이 화면의 <strong>앱에서 열기</strong>를 누르면 코드가 자동으로 들어가요.</li>
+  <li><strong>연결하기</strong>를 누르면 두 사람의 기록이 한 곳에 모여요.</li>
+</ol>
+<p class="soft">초대 코드는 만든 시각부터 정해진 시간 동안만 쓸 수 있어요. 모르는 사람이 보낸 초대라면 연결하지 마세요.</p>
+<p class="soft"><a href="../privacy/">개인정보 처리방침</a> · Onmoru Labs</p>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var raw = (params.get('code') || '').replace(/[\s-]/g, '').toUpperCase();
+  // 앱의 코드 규칙(domain/inviteCode.ts)과 같다: 헷갈리는 글자를 뺀 8자리
+  var ok = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/.test(raw);
+  if (!ok) { document.getElementById('noCode').hidden = false; return; }
+  var shown = raw.slice(0, 4) + '-' + raw.slice(4);
+  document.getElementById('code').textContent = shown;
+  document.getElementById('open').href = 'orbit://connect?code=' + raw;
+  document.getElementById('withCode').hidden = false;
+  document.getElementById('copy').addEventListener('click', function () {
+    var done = function () { document.getElementById('copied').hidden = false; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shown).then(done, done);
+    else done();
+  });
+})();
+</script>
+</body>
+</html>
